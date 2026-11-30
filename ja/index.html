@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Xmas Tree 3D</title>
+<meta name="description" content="3Dのクリスマスツリーを飾って、やさしいピアノのキャロルを聴こう。広告なし。">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <span class="brand">🎄 My Xmas Tree 3D</span>
+  <details class="langs">
+    <summary>日本語</summary>
+    <ul>
+      <li><a href="../">한국어</a></li>
+      <li><a href="../en/">English</a></li>
+      <li><a href="../zh/">中文</a></li>
+    </ul>
+  </details>
+</header>
+<main>
+<div class="hero">
+  <div class="tree-wrap">
+    <svg class="tree-svg" viewBox="-70 -10 140 170" xmlns="http://www.w3.org/2000/svg" aria-label="クリスマスツリー">
+      <circle class="flake" cx="-50" cy="0"  r="1.5" fill="#e3f2fd" style="--sd:3.4s;--sdelay:0s;--dx:8px"/>
+      <circle class="flake" cx="40"  cy="-5" r="1"   fill="#e3f2fd" style="--sd:4.1s;--sdelay:.7s;--dx:-12px"/>
+      <circle class="flake" cx="-20" cy="5"  r="1.2" fill="#e3f2fd" style="--sd:3.8s;--sdelay:1.3s;--dx:5px"/>
+      <circle class="flake" cx="55"  cy="10" r="1"   fill="#e3f2fd" style="--sd:4.5s;--sdelay:2s;--dx:-8px"/>
+      <circle class="flake" cx="-35" cy="-2" r="1.5" fill="#e3f2fd" style="--sd:3s;--sdelay:2.5s;--dx:14px"/>
+      <polygon points="0,-10 -55,110 55,110" fill="#2e7d32"/>
+      <polygon points="0,-10 -55,110 55,110" fill="url(#shade1)"/>
+      <polygon points="0,20 -38,90 38,90" fill="#388e3c"/>
+      <polygon points="0,45 -22,78 22,78" fill="#43a047"/>
+      <defs>
+        <linearGradient id="shade1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0"  stop-color="#1b5e20" stop-opacity=".5"/>
+          <stop offset=".5" stop-color="#1b5e20" stop-opacity="0"/>
+          <stop offset="1"  stop-color="#1b5e20" stop-opacity=".4"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="0" cy="45"  rx="22" ry="4"   fill="#e3f2fd" opacity=".7"/>
+      <ellipse cx="0" cy="20"  rx="38" ry="5"   fill="#e3f2fd" opacity=".55"/>
+      <ellipse cx="0" cy="-8"  rx="55" ry="6.5" fill="#e3f2fd" opacity=".45"/>
+      <rect x="-9" y="109" width="18" height="22" rx="2" fill="#5d4037"/>
+      <ellipse cx="0" cy="130" rx="38" ry="6" fill="#e3f2fd" opacity=".45"/>
+      <path d="M-20,65 Q-10,70 0,65 Q10,60 20,65" stroke="#fff9c4" stroke-width="1" fill="none" opacity=".5"/>
+      <path d="M-32,85 Q-16,90 0,85 Q16,80 32,85" stroke="#fff9c4" stroke-width="1" fill="none" opacity=".5"/>
+      <circle class="orb" cx="-12" cy="68" r="5"   fill="#e53935" style="--d:1.2s;--delay:.1s"/>
+      <circle class="orb" cx="12"  cy="68" r="5"   fill="#1565c0" style="--d:1.8s;--delay:.4s"/>
+      <circle class="orb" cx="0"   cy="62" r="4"   fill="#ffd54f" style="--d:1.5s;--delay:.7s"/>
+      <circle class="orb" cx="-24" cy="88" r="5.5" fill="#6a1b9a" style="--d:2s;--delay:.2s"/>
+      <circle class="orb" cx="24"  cy="88" r="5.5" fill="#e53935" style="--d:1.4s;--delay:.9s"/>
+      <circle class="orb" cx="0"   cy="92" r="5"   fill="#00838f" style="--d:1.9s;--delay:.5s"/>
+      <circle class="orb" cx="-10" cy="82" r="4"   fill="#ffd54f" style="--d:1.3s;--delay:1.1s"/>
+      <circle class="orb" cx="-8"  cy="58" r="2.5" fill="#fff176" style="--d:1.1s;--delay:.3s"/>
+      <circle class="orb" cx="8"   cy="55" r="2.5" fill="#ff8a65" style="--d:1.6s;--delay:.8s"/>
+      <circle class="orb" cx="-18" cy="75" r="2.5" fill="#80cbc4" style="--d:1.4s;--delay:0s"/>
+      <circle class="orb" cx="18"  cy="78" r="2.5" fill="#fff176" style="--d:1.7s;--delay:1.3s"/>
+      <circle class="orb" cx="-30" cy="98" r="2.5" fill="#ff8a65" style="--d:1.2s;--delay:.6s"/>
+      <circle class="orb" cx="30"  cy="95" r="2.5" fill="#80cbc4" style="--d:2.1s;--delay:.2s"/>
+      <circle class="orb" cx="10"  cy="100" r="2.5" fill="#fff176" style="--d:1.5s;--delay:1s"/>
+      <g class="star" transform="translate(0,-5)">
+        <polygon points="0,-12 3,-4 11,-4 5,1 7,9 0,4 -7,9 -5,1 -11,-4 -3,-4" fill="#ffd54f" stroke="#fff9c4" stroke-width=".5"/>
+      </g>
+    </svg>
+  </div>
+  <h1>My Xmas Tree 3D</h1>
+  <p class="en-title">ピアノキャロル &amp; 3Dツリー</p>
+  <p class="sub">飾って、きらめいて、やさしい音楽でくつろぐクリスマス</p>
+  <p class="lead">3Dのツリーをスワイプで回しながら飾りつけて、ピアノキャロルを聴きながら眠りにつきましょう。</p>
+  <div class="badges">
+    <span class="badge badge-soon">Google Play 近日公開</span>
+    <span class="badge badge-soon">App Store 近日公開</span>
+  </div>
+</div>
+
+<section id="about">
+  <h2>アプリについて</h2>
+  <p>てっぺんにきらめく星を、枝の間に小さなくまを。足元にプレゼントを重ねて、自分だけのクリスマスツリーを作りましょう。</p>
+  <div class="card">
+    <b>自分だけのツリーを作ろう</b>
+    <ul>
+      <li>スワイプで3Dのツリーを回し、飾りやライトをドラッグして取りつけます。</li>
+      <li>つけた飾りは位置、色、大きさを変えられます。</li>
+      <li>ツリーはアプリのギャラリーに保存し、あとから飾り直せます。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>背景とプレゼント積み</b>
+    <ul>
+      <li>ライトを何本も組み合わせたり、プレゼントを高く積み上げたり。</li>
+      <li>背景は雪の夜、暖炉のある部屋、デパート、サンタの工房から選べます。</li>
+      <li>カメラボタンで端末の写真ライブラリにも保存できます。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>ピアノキャロルと睡眠タイマー</b>
+    <ul>
+      <li>鑑賞モードではツリーを全画面で眺めながら、ピアノ独奏のクリスマスキャロル6曲を聴けます。</li>
+      <li>曲の選択、シャッフル、リピートにも対応。</li>
+      <li>寝る前にはアプリの明るさを下げて、15分・30分・60分のタイマーを。時間になると音楽がゆっくり小さくなって止まります。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>広告なし・気軽に楽しめる</b>
+    <ul>
+      <li>イラスト付きのガイドとアイコン操作で、すぐに遊び始められます。</li>
+      <li>広告、アプリ内課金、アカウント登録なしで、オフラインでも遊べます。</li>
+      <li>文字を読む前のお子さまも、イラストやアイコンを頼りに飾りつけを楽しめます。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="shots">
+  <h2>スクリーンショット</h2>
+  <div class="shots">
+    <figure><div class="shot-placeholder">📸 準備中</div><figcaption>自分だけのクリスマスツリー</figcaption></figure>
+    <figure><div class="shot-placeholder">📸 準備中</div><figcaption>きらめくライトと色とりどりの飾り</figcaption></figure>
+    <figure><div class="shot-placeholder">📸 準備中</div><figcaption>プレゼントを高く積もう</figcaption></figure>
+    <figure><div class="shot-placeholder">📸 準備中</div><figcaption>ピアノキャロルでくつろぐ夜</figcaption></figure>
+  </div>
+</section>
+
+<section id="legal">
+  <h2>利用規約・プライバシー</h2>
+  <p>ご利用前に下記の文書をお読みください。</p>
+  <ul>
+    <li><a href="../ja/privacy.html">プライバシーポリシー</a></li>
+    <li><a href="../ja/terms.html">利用規約</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <nav class="foot-links">
+    <a href="../ja/privacy.html">プライバシーポリシー</a>
+    <a href="../ja/terms.html">利用規約</a>
+  </nav>
+  <p class="foot-contact">お問い合わせ <a href="mailto:jsoftcorp.support@gmail.com">jsoftcorp.support@gmail.com</a></p>
+  <p class="foot-copy">© My Xmas Tree 3D · jsoftcorp</p>
+</footer>
+</body>
+</html>
