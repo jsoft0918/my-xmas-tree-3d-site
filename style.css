@@ -110,15 +110,8 @@ h1 {
   display: flex; flex-wrap: wrap; gap: .7rem 1rem;
   justify-content: center; align-items: center; margin-top: 1.4rem;
 }
-.badge {
-  display: inline-flex; align-items: center; height: 46px;
-  padding: 0 1.2rem; border-radius: 999px; font-weight: 700;
-}
-.badge-soon {
-  background: none; border: 1px solid #ffffff22;
-  padding: 0 calc(1.2rem - 1px); color: var(--dim);
-  font-weight: 600; font-size: .92rem; cursor: default;
-}
+.store-badge { display: inline-flex; line-height: 0 }
+.badge-apple, .badge-play { height: 48px; width: auto }
 
 /* Sections */
 section {
