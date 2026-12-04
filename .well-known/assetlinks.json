@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common/handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jsoftcorp.xmastree",
+      "sha256_cert_fingerprints": ["AB:D3:00:F4:86:13:B2:80:74:FF:DD:41:F6:FE:45:95:E7:A5:B0:A7:9B:FF:50:38:7C:6A:2C:5B:65:17:71:4E"]
+    }
+  }
+]
