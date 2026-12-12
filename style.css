@@ -1,164 +1,225 @@
+/* My Xmas Tree 3D — bright, casual Christmas look. Shared by the home pages and the legal pages. */
 :root {
-  --bg:    #0e1510;
-  --bg2:   #131c14;
-  --card:  #192118;
-  --text:  #edf4ec;
-  --dim:   #8fa896;
-  --gold:  #ffd54f;
-  --red:   #e53935;
-  --green: #43a047;
-  --line:  #ffffff14;
+  --snow:  #fffaf3;
+  --cream: #fff3e0;
+  --ink:   #3a2a4d;
+  --dim:   #7a6b88;
+  --red:   #ff5c7a;
+  --pink:  #ff8fb1;
+  --mint:  #3cc9a5;
+  --green: #2fa36b;
+  --gold:  #ffc93c;
+  --sky:   #6fc3ff;
+  --grape: #8c7bff;
+  --line:  #3a2a4d14;
+  --round: "Jua", "Fredoka", "M PLUS Rounded 1c", "ZCOOL KuaiLe", system-ui, sans-serif;
 }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 60%);
-  color: var(--text);
-  font: 16px/1.75 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #ffe3ee 0, transparent 32%),
+    radial-gradient(circle at 88% 14%, #dff3ff 0, transparent 30%),
+    linear-gradient(#fff6fa, var(--snow) 40%, #f3fbf6);
+  font: 17px/1.7 "Fredoka", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Hiragino Sans", "Microsoft YaHei", system-ui, sans-serif;
   min-height: 100vh;
+  overflow-x: hidden;
 }
-a { color: var(--gold) }
+a { color: var(--red) }
+img { max-width: 100% }
 
+/* Falling snow over the whole page (decorative, behind the content) */
+.snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden }
+.snowfall i {
+  position: absolute; top: -20px; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 6px #b9dcff;
+  animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translate(var(--dx, 30px), 105vh) } }
+
+/* Header with a string of party lights under it */
 header.nav {
-  position: sticky; top: 0; z-index: 5;
-  background: rgba(14,21,16,.93);
-  border-bottom: 1px solid var(--line);
-  padding: .55rem .9rem;
-  display: flex; flex-wrap: nowrap; gap: .5rem;
-  align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,250,243,.92);
   backdrop-filter: blur(8px);
+  padding: .55rem 1rem;
+  display: flex; gap: .5rem; align-items: center; justify-content: space-between;
 }
+header.nav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 12px;
+  background:
+    radial-gradient(circle 5px at 12px 6px, var(--red) 98%, transparent) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle 5px at 36px 6px, var(--gold) 98%, transparent) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle 5px at 60px 6px, var(--mint) 98%, transparent) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle 5px at 84px 6px, var(--sky) 98%, transparent) 0 0 / 96px 12px repeat-x;
+  animation: blink 1.6s steps(2) infinite;
+}
+@keyframes blink { 50% { filter: brightness(1.35) saturate(1.3) } }
 header.nav a { text-decoration: none; color: var(--dim) }
-header.nav a:hover { color: var(--gold) }
-.brand {
-  min-width: 0; font-weight: 800; font-size: 1.1rem;
-  line-height: 1.3; color: var(--gold);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.brand { font-family: var(--round); font-size: 1.2rem; color: var(--green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .langs { position: relative; flex: 0 0 auto }
 .langs > summary {
-  display: flex; align-items: center; gap: .3rem;
-  list-style: none; cursor: pointer; white-space: nowrap;
-  font-size: .88rem; color: var(--dim);
-  border: 1px solid #ffffff22; border-radius: 999px; padding: .25rem .6rem;
+  list-style: none; cursor: pointer; white-space: nowrap; font-size: .9rem; color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: .2rem .75rem;
 }
 .langs > summary::-webkit-details-marker { display: none }
-.langs > summary::after { content: "\25BE"; font-size: .8em; line-height: 1 }
-.langs > summary:hover, .langs[open] > summary { color: var(--gold); border-color: #ffffff44 }
+.langs > summary::after { content: " \25BE"; font-size: .8em }
 .langs ul {
-  position: absolute; right: 0; top: calc(100% + .45rem);
-  margin: 0; padding: .3rem; list-style: none; min-width: 8.5rem;
-  background: var(--card); border: 1px solid #ffffff22;
-  border-radius: 12px; box-shadow: 0 12px 28px #00000080;
+  position: absolute; right: 0; top: calc(100% + .45rem); margin: 0; padding: .3rem; list-style: none;
+  min-width: 8.5rem; background: #fff; border-radius: 14px; box-shadow: 0 12px 28px #3a2a4d33;
 }
-.langs li { margin: 0 }
-.langs a { display: block; padding: .35rem .7rem; border-radius: 8px; font-size: .9rem; white-space: nowrap }
-.langs a:hover { background: #ffffff14 }
-@media (max-width:400px) {
-  header.nav { padding: .5rem .7rem }
-  .brand { font-size: 1rem }
-}
+.langs a { display: block; padding: .35rem .7rem; border-radius: 10px; color: var(--ink) !important }
+.langs a:hover { background: var(--cream) }
 
-main { max-width: 720px; margin: 0 auto; padding: 0 1.1rem 3rem }
+main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 1.1rem 3rem }
 
-/* Hero */
-.hero { text-align: center; padding: 3.2rem 0 3rem }
-.tree-wrap { display: flex; justify-content: center; margin-bottom: .6rem }
-.tree-svg { width: 140px; height: 160px; overflow: visible }
+/* ---------- Home ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center;
+  padding: 3rem 0 2rem;
+}
+.kicker {
+  display: inline-block; font-family: var(--round); font-size: 1.05rem; color: #fff;
+  background: var(--red); padding: .25rem 1rem; border-radius: 999px; transform: rotate(-2deg);
+  box-shadow: 0 4px 0 #d8405e;
+}
+.hero h1 {
+  font-family: var(--round); font-weight: 400; line-height: 1.05; margin: .7rem 0 .4rem;
+  font-size: clamp(2.6rem, 7vw, 4.4rem); color: var(--green);
+  text-shadow: 3px 3px 0 #fff, 6px 6px 0 #2fa36b33;
+}
+.hero h1 .icon { width: 1em; height: 1em; border-radius: 22%; vertical-align: -.12em; margin-right: .2em; box-shadow: 0 6px 14px #3a2a4d33 }
+.tagline { font-family: var(--round); font-size: clamp(1.3rem, 3.2vw, 1.75rem); line-height: 1.4; margin: 0 0 1.1rem }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1.4rem; padding: 0; list-style: none }
+.chips li {
+  font-family: var(--round); font-size: 1.05rem; background: #fff; border-radius: 999px;
+  padding: .35rem .95rem; box-shadow: 0 4px 0 var(--c, var(--mint)); border: 2px solid var(--c, var(--mint));
+}
+.chips li:nth-child(1) { --c: var(--red) }
+.chips li:nth-child(2) { --c: var(--sky) }
+.chips li:nth-child(3) { --c: var(--grape) }
+.chips li:nth-child(4) { --c: var(--gold) }
+.badges { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center }
+.store-badge { display: inline-flex; line-height: 0; transition: transform .15s }
+.store-badge:hover { transform: translateY(-3px) scale(1.03) }
+.store-badge img { height: 54px; width: auto }
+.buy-note { margin: .7rem 0 0; color: var(--dim); font-size: .95rem }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 1 }
-  50% { opacity: .2 }
+/* Phone playing the vertical trailer */
+.phone-wrap { position: relative; justify-self: center }
+.phone {
+  position: relative; width: min(300px, 72vw); aspect-ratio: 9 / 19.3; border-radius: 42px; padding: 12px;
+  background: linear-gradient(145deg, #ff8fb1, #8c7bff); box-shadow: 0 24px 50px #8c7bff55, inset 0 0 0 3px #ffffff88;
+  transform: rotate(3deg);
 }
-.orb { animation: twinkle var(--d, 1.4s) ease-in-out infinite; animation-delay: var(--delay, 0s) }
+.phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 32px; background: #241a45; display: block }
+.sound {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); border: 0; cursor: pointer;
+  font: 1rem var(--round); color: var(--ink); background: #fff; border-radius: 999px; padding: .4rem 1rem;
+  box-shadow: 0 4px 0 #3a2a4d33; white-space: nowrap;
+}
+.sticker {
+  position: absolute; font-size: 3rem; filter: drop-shadow(0 6px 6px #3a2a4d33); animation: bob 2.4s ease-in-out infinite;
+}
+.sticker.s1 { left: -34px; top: 40px }
+.sticker.s2 { right: -30px; top: 46%; animation-delay: .6s }
+.sticker.s3 { left: -20px; bottom: 40px; animation-delay: 1.2s }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(8deg) } }
 
-@keyframes pulse-star {
-  0%, 100% { filter: drop-shadow(0 0 6px #ffd54f) }
-  50% { filter: drop-shadow(0 0 18px #fff176) }
+/* Section headings: candy ribbon */
+section { padding: 2.6rem 0; scroll-margin-top: 4rem }
+h2 {
+  font-family: var(--round); font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.3rem); text-align: center;
+  margin: 0 0 1.4rem; color: var(--ink);
 }
-.star { animation: pulse-star 2.2s ease-in-out infinite }
+h2 span { background: linear-gradient(transparent 60%, #ffc93c88 60%); padding: 0 .2em }
 
-@keyframes snow {
-  0% { transform: translateY(-8px) translateX(0); opacity: 0 }
-  10% { opacity: 1 }
-  90% { opacity: .8 }
-  100% { transform: translateY(140px) translateX(var(--dx, 10px)); opacity: 0 }
+/* Play cards with real screenshots */
+.plays { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.4rem }
+.play {
+  background: #fff; border-radius: 26px; padding: .7rem .7rem 1rem; text-align: center;
+  box-shadow: 0 8px 0 var(--c), 0 14px 30px #3a2a4d1a; border: 3px solid var(--c);
+  transition: transform .2s;
 }
-.flake { animation: snow var(--sd, 3s) ease-in infinite; animation-delay: var(--sdelay, 0s) }
+.play:nth-child(1) { --c: var(--mint); transform: rotate(-1.5deg) }
+.play:nth-child(2) { --c: var(--gold); transform: rotate(1.5deg) }
+.play:nth-child(3) { --c: var(--red); transform: rotate(-1deg) }
+.play:nth-child(4) { --c: var(--grape); transform: rotate(1.2deg) }
+.play:hover { transform: translateY(-6px) rotate(0) }
+.play img { display: block; width: 100%; height: auto; border-radius: 18px }
+.play b { display: block; font-family: var(--round); font-weight: 400; font-size: 1.12rem; white-space: nowrap; margin: .7rem 0 .1rem }
+.play p { margin: 0; color: var(--dim); font-size: .95rem; line-height: 1.45 }
 
-@media (prefers-reduced-motion: reduce) {
-  .orb, .star, .flake { animation: none; opacity: 1 }
-}
+.scenes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.8rem 0 0; padding: 0; list-style: none }
+.scenes li { font-family: var(--round); background: var(--cream); border-radius: 999px; padding: .3rem .9rem }
 
-h1 {
-  font-size: clamp(2rem, 8vw, 3.2rem);
-  margin: .5rem 0 .1rem;
-  color: var(--gold);
-  text-shadow: 0 0 24px #ffd54f44;
-  line-height: 1.2;
-  font-weight: 800;
+/* For parents: calm, readable */
+.parents {
+  background: #fff; border-radius: 30px; padding: 1.8rem clamp(1.1rem, 4vw, 2.6rem);
+  box-shadow: 0 14px 40px #3a2a4d14; border: 3px dashed #2fa36b55;
 }
-.en-title {
-  font-size: .85rem; letter-spacing: .22rem;
-  color: var(--green); font-weight: 700; margin: 0;
-}
-.sub { font-size: .95rem; color: var(--dim); margin: .4rem 0 1rem }
-.lead { font-size: 1.1rem }
+.parents h2 { margin-bottom: .4rem }
+.parents .lead { text-align: center; color: var(--dim); margin: 0 0 1.2rem }
+.trust { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.6rem; margin: 0; padding: 0; list-style: none }
+.trust li { display: flex; gap: .7rem; align-items: flex-start; line-height: 1.55 }
+.trust li > span:first-child { font-size: 1.6rem; line-height: 1 }
+.trust b { font-family: var(--round); font-weight: 400; font-size: 1.15rem; display: block }
 
-.badges {
-  display: flex; flex-wrap: wrap; gap: .7rem 1rem;
-  justify-content: center; align-items: center; margin-top: 1.4rem;
+/* Closing call to action */
+.cta {
+  text-align: center; color: #fff; border-radius: 34px; padding: 2.4rem 1.2rem;
+  background: linear-gradient(135deg, #ff5c7a, #ff8f5c 50%, #ffc93c); box-shadow: 0 16px 40px #ff5c7a44;
 }
-.store-badge { display: inline-flex; line-height: 0 }
-.badge-apple, .badge-play { height: 48px; width: auto }
+.cta h2 { color: #fff; margin-bottom: .3rem; text-shadow: 0 3px 0 #0002 }
+.cta p { font-size: 1.15rem; margin: 0 0 1.3rem }
+.cta .badges { justify-content: center }
 
-/* Sections */
-section {
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 4rem;
-}
-h2 { color: var(--gold); font-size: 1.5rem; margin: 0 0 .8rem }
-
-.card {
-  background: var(--card); border-radius: 14px;
-  padding: 1rem 1.2rem; margin: .8rem 0;
-  border-left: 4px solid var(--green);
-}
-ul { padding-left: 1.2rem }
-li { margin: .3rem 0 }
-
-/* Screenshots */
-.shots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1.1rem .8rem; margin: .8rem 0 0;
-}
-.shots figure { margin: 0 }
-.shots img {
-  display: block; width: 100%; height: auto;
-  border-radius: 10px; background: var(--card);
-  border: 1px solid var(--line);
-}
-.shots figcaption { margin: .45rem 0 0; font-size: .82rem; line-height: 1.5; color: var(--dim) }
-.shot-placeholder {
-  display: flex; align-items: center; justify-content: center;
-  aspect-ratio: 9/16; border-radius: 10px;
-  background: var(--card); border: 1px solid var(--line);
-  color: var(--dim); font-size: .82rem; text-align: center;
-}
+/* ---------- Legal pages ---------- */
+main > h1 { font-family: var(--round); font-weight: 400; color: var(--green); margin-top: 2rem }
+main h3 { color: var(--ink) }
+.back { display: inline-block; margin-top: 1.2rem }
 
 /* Footer */
-footer {
-  text-align: center; color: var(--dim); font-size: .85rem;
-  padding: 1.8rem 1rem 2.4rem; border-top: 1px solid var(--line);
-}
-footer .foot-links {
-  display: flex; flex-wrap: wrap;
-  justify-content: center; gap: .2rem 1.4rem;
-}
+footer { position: relative; z-index: 1; text-align: center; color: var(--dim); font-size: .9rem; padding: 2rem 1rem 2.6rem }
+footer .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.4rem }
 footer a { color: var(--dim); text-decoration: none }
-footer a:hover { color: var(--gold) }
+footer a:hover { color: var(--red) }
 footer p { margin: .45rem 0 0 }
-footer .foot-copy { margin-top: .8rem; color: #7f8794 }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2rem }
+  .chips, .badges { justify-content: center }
+  .phone-wrap { order: 2 }
+  .plays { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
+  .trust { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall, .sticker, header.nav::after { animation: none; display: none }
+}
+
+/* Mini tree kids can tap on the home page */
+.toy { text-align: center }
+.toy svg { width: min(280px, 70vw); height: auto; cursor: pointer; touch-action: manipulation; filter: drop-shadow(0 14px 18px #2fa36b44) }
+.toy .ball { transform-box: fill-box; transform-origin: center; animation: pop .35s cubic-bezier(.3,1.8,.5,1) }
+.toy-star { transform-box: fill-box; transform-origin: center; animation: glow 1.8s ease-in-out infinite }
+@keyframes pop { from { transform: scale(0) } }
+@keyframes glow { 50% { transform: scale(1.12) rotate(8deg); filter: drop-shadow(0 0 8px #ffc93c) } }
+.toy-msg { font-family: var(--round); font-size: 1.3rem; margin: .6rem auto 1rem; max-width: 34rem }
+.toy-cta .badges { justify-content: center }
+
+/* Phones: keep the stickers and the tilted phone inside the screen */
+html, body { overflow-x: clip }
+@media (max-width: 560px) {
+  .kicker { font-size: .92rem; padding: .25rem .8rem }
+  .sticker { font-size: 2.2rem }
+  .sticker.s1 { left: -8px } .sticker.s2 { right: -8px } .sticker.s3 { left: -4px }
+  .phone { transform: rotate(2deg) }
+}
+.play { min-width: 0; margin: 0 }
+@media (max-width: 560px) {
+  .plays { grid-template-columns: 1fr 1fr; gap: 1rem .8rem }
+  .play b { white-space: normal; font-size: 1rem; line-height: 1.3 }
+  .play p { font-size: .85rem }
+}

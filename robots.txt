@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xmastree3d.jsoftcorp.com/sitemap.xml
