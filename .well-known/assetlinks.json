@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.jsoftcorp.xmastree",
-      "sha256_cert_fingerprints": ["AB:D3:00:F4:86:13:B2:80:74:FF:DD:41:F6:FE:45:95:E7:A5:B0:A7:9B:FF:50:38:7C:6A:2C:5B:65:17:71:4E"]
+      "sha256_cert_fingerprints": ["AB:D3:00:F4:86:13:B2:80:74:FF:DD:41:F6:FE:45:95:E7:A5:B0:A7:9B:FF:50:38:7C:6A:2C:5B:65:17:71:4E", "2E:43:15:44:22:0A:F7:7B:DE:82:83:7B:88:70:DD:E4:AC:EE:86:F5:A6:ED:D4:C6:C8:1A:36:E0:3E:A4:14:28", "B1:80:33:CE:C5:2D:B2:BB:4B:81:D1:DE:69:7C:F5:1F:38:A6:4E:2E:1E:5E:8B:75:3E:12:88:EF:3E:D5:CC:00"]
     }
   }
 ]
